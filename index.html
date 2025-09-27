@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarfraz Ali | AI Engineer & Data Scientist</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#e6f1ff',
+                            100: '#b3d7ff',
+                            200: '#80bdff',
+                            300: '#4da3ff',
+                            400: '#1a89ff',
+                            500: '#0070e0',
+                            600: '#0057b3',
+                            700: '#003d80',
+                            800: '#00244d',
+                            900: '#000b1a'
+                        }
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                        'gradient-y': 'gradient-y 15s ease infinite',
+                        'gradient-xy': 'gradient-xy 15s ease infinite'
+                    },
+                    keyframes: {
+                        'gradient-y': {
+                            '0%, 100%': {
+                                'background-size': '400% 400%',
+                                'background-position': 'center top'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'center center'
+                            }
+                        },
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            }
+                        },
+                        'gradient-xy': {
+                            '0%, 100%': {
+                                'background-size': '400% 400%',
+                                'background-position': '0% 50%'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': '100% 50%'
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Advanced Libraries -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+            background: #1a202c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #0070e0, #1a89ff);
+            border-radius: 10px;
+        }
+
+        /* Glowing Effects */
+        .glow {
+            transition: all 0.3s ease;
+        }
+        .glow:hover {
+            box-shadow: 0 0 20px rgba(0, 112, 224, 0.5);
+            transform: scale(1.05);
+        }
+
+        /* Animated Background */
+        .animated-gradient {
+            background: linear-gradient(-45deg, #0070e0, #1a89ff, #003d80, #000b1a);
+            background-size: 400% 400%;
+            animation: gradient-xy 15s ease infinite;
+        }
+
+        /* 3D Hover Effect */
+        .tilt-container {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+        .tilt-inner {
+            transition: transform 0.5s;
+            transform-style: preserve-3d;
+        }
+        .tilt-container:hover .tilt-inner {
+            transform: rotateX(10deg) rotateY(-10deg);
+        }
+
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 100; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.8);
+        }
+        .modal-content {
+            background-color: #1a202c;
+            margin: 10% auto; 
+            padding: 20px;
+            border: 1px solid #888;
+            width: 90%; 
+            max-width: 800px;
+            border-radius: 8px;
+            color: #fff;
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover,
+        .close:focus {
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 dark:bg-gray-900 dark:text-white">
+    <div id="background-scene" class="fixed inset-0 z-[-10] opacity-30"></div>
+
+    <nav class="fixed top-0 w-full z-50 bg-gray-900/50 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-primary-400">AI Engineer</div>
+            <div class="flex space-x-6">
+                <a href="#home" class="text-gray-300 hover:text-primary-400 transition">Home</a>
+                <a href="#about" class="text-gray-300 hover:text-primary-400 transition">About</a>
+                <a href="#skills" class="text-gray-300 hover:text-primary-400 transition">Skills</a>
+                <a href="#projects" class="text-gray-300 hover:text-primary-400 transition">Projects</a>
+                <a href="#contact" class="text-gray-300 hover:text-primary-400 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center relative z-10 animated-gradient">
+        <div class="max-w-4xl mx-auto text-center px-6">
+            <h1 class="text-5xl font-bold mb-4 text-white">
+                Sarfraz Ali
+            </h1>
+            <h2 class="text-2xl mb-6 text-primary-200">
+                <span id="typed-output"></span>
+            </h2>
+            <p class="text-xl mb-8 text-gray-300 max-w-2xl mx-auto">
+                AI Engineer transforming data into intelligent solutions through the Aentic AI and Generative AI technologies  .
+            </p>
+            <div class="flex justify-center space-x-4">
+                <a href="#contact" class="px-8 py-3 bg-primary-500 text-white rounded-full hover:bg-primary-600 transition">
+                    Hire Me
+                </a>
+                <a href="#projects" class="px-8 py-3 border border-primary-400 text-primary-300 rounded-full hover:bg-primary-500 hover:text-white transition">
+                    View Projects
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gray-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-primary-400">
+                About Me
+            </h2>
+            <div class="flex flex-col md:flex-row items-center justify-center gap--8">
+                <div class="md:w-[25%] mb-8 md:mb-0">
+                    <!-- Made the profile image round by using 'rounded-full' -->
+                    <img src="sarfarz-alogo.jpeg" alt="Abdul Razaque" class="rounded-full shadow-lg glow w-85 h-85 object-cover">
+                </div>
+                <div class="md:w-[75%] md:pl-12">
+                    <p class="text-gray-300 mb-4">
+                        With a passion for artificial intelligence and data science, I specialize in developing cutting-edge solutions that leverage machine learning and generative AI to solve complex problems. My expertise spans across various domains, including predictive modeling, natural language processing, generateive AI , agentic AI and  data analysis.
+                    </p>
+                    <p class="text-gray-300 mb-4">
+                        I thrive in dynamic environments where innovation and continuous learning are encouraged. Whether it's building intelligent systems, analyzing large datasets, or creating engaging AI-driven applications, I am dedicated to delivering high-quality results that drive success.
+                    </p>
+                    <p class="text-gray-300">
+                        My journey in AI has equipped me with a deep understanding of generative models, reinforcement learning, and advanced data processing techniques. I am committed to staying at the forefront of AI advancements to deliver impactful solutions.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Skills Section -->
+    <section id="skills" class="py-16 bg-gray-800">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-primary-400">
+                Technical Expertise
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Machine Learning Card -->
+                <div class="tilt-container">
+                    <div class="tilt-inner bg-gray-900 p-6 rounded-lg glow">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-brain text-primary-400 text-4xl mr-4"></i>
+                            <h3 class="text-2xl font-semibold">Machine Learning</h3>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            Advanced predictive modeling and algorithm development
+                        </p>
+                        <div class="space-x-2">
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Regression</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Classification</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Clustering</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generative AI Card -->
+                <div class="tilt-container">
+                    <div class="tilt-inner bg-gray-900 p-6 rounded-lg glow">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-magic text-primary-400 text-4xl mr-4"></i>
+                            <h3 class="text-2xl font-semibold">Generative AI</h3>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            Innovative content generation and language models
+                        </p>
+                        <div class="space-x-2">
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">LLMs</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">RAG</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">GANs</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Text Generation</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Image Synthesis</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Science Card -->
+                <div class="tilt-container">
+                    <div class="tilt-inner bg-gray-900 p-6 rounded-lg glow">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-chart-line text-primary-400 text-4xl mr-4"></i>
+                            <h3 class="text-2xl font-semibold">Data Science</h3>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            Advanced statistical analysis and insights extraction
+                        </p>
+                        <div class="space-x-2">
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">EDA</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Modeling</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Visualization</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Data Mining</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Natural Language Processing Card -->
+                <div class="tilt-container">
+                    <div class="tilt-inner bg-gray-900 p-6 rounded-lg glow">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-language text-primary-400 text-4xl mr-4"></i>
+                            <h3 class="text-2xl font-semibold">Natural Language Processing</h3>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            Expertise in language models, sentiment analysis, and text generation
+                        </p>
+                        <div class="space-x-2">
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Tokenization</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Sentiment Analysis</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Entity Recognition</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reinforcement Learning Card -->
+                <div class="tilt-container">
+                    <div class="tilt-inner bg-gray-900 p-6 rounded-lg glow">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-robot text-primary-400 text-4xl mr-4"></i>
+                            <h3 class="text-2xl font-semibold">Reinforcement Learning</h3>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            Designing agents that learn optimal actions through interaction
+                        </p>
+                        <div class="space-x-2">
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Q-Learning</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Policy Gradients</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Deep RL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Computer Vision Card -->
+                <div class="tilt-container">
+                    <div class="tilt-inner bg-gray-900 p-6 rounded-lg glow">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-camera text-primary-400 text-4xl mr-4"></i>
+                            <h3 class="text-2xl font-semibold">Computer Vision</h3>
+                        </div>
+                        <p class="text-gray-300 mb-4">
+                            Image processing, object detection, and image generation
+                        </p>
+                        <div class="space-x-2">
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">CNNs</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Object Detection</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Image Segmentation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <!-- Projects Showcase -->
+    <section id="projects" class="py-16 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-primary-400">
+                Featured Projects
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- AI Content Generator -->
+                <div class="bg-gray-800 rounded-lg overflow-hidden glow" data-aos="fade-up">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-4 text-primary-400">
+                            Sindhi Chatbot
+                        </h3>
+                        <p class="text-gray-300 mb-4">
+                            Leveraging RAG, this intelligent chatbot answers questions about Shah Abdul Latif Bhittai. It provides real-time, context-aware responses in Sindhi. Users can explore his life, poetry, and Sufi philosophy.
+
+                        </p>
+                        <div class="flex space-x-2 mb-4">
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">LangChain</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">NLP</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">RAG</span>
+                        </div>
+                        <a href="https://github.com/Sarfrazali-123/Bhittai-Chatbot" class="text-primary-400 hover:underline" onclick="openModal('ai-content-generator')">
+                            View Project Details
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Brain Tumor MRI Detection -->
+                <div class="bg-gray-800 rounded-lg overflow-hidden glow" data-aos="fade-up" data-aos-delay="100">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-4 text-primary-400">
+                            Multi-Tool AI Agent Chatbot
+                        </h3>
+                        <p class="text-gray-300 mb-4">
+                            Leveraging Streamlit, LangGraph, and SQLite for an intelligent chatbot capable of real-time calculations, internet searches, and live stock price tracking with dynamic tool integration
+                        </p>
+                        <div class="flex space-x-2 mb-4">
+    <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">LLM</span>
+    <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Streamlit</span>
+    <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">LangGraph</span>
+    <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">SQLite</span>
+</div>
+
+                        <a href="https://github.com/Sarfrazali-123/Multi-Tool-AI-Agent-Chatbot" class="text-primary-400 hover:underline" onclick="openModal('brain-tumor-mri')">
+                            View Project Details
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Menu Chatbot
+                <div class="bg-gray-800 rounded-lg overflow-hidden glow" data-aos="fade-up" data-aos-delay="200">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-4 text-primary-400">
+                            Sindhi OCR
+                        </h3>
+                        <p class="text-gray-300 mb-4">
+                            Using Tesseract 5 with LSTM, this OCR system recognizes Sindhi script. Trained on 10,000 image-text pairs, it accurately transcribes Sindhi text.
+                        </p>
+                        <div class="flex space-x-2 mb-4">
+    <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Tesseract 5</span>
+    <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">OCR</span>
+    <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">LSTM</span>
+</div>
+                        <a href="#" class="text-primary-400 hover:underline" onclick="openModal('menu-chatbot')">
+                            View Project Details
+                        </a>
+                    </div>
+                </div> -->
+
+                <!-- Menu Chatbot -->
+<div class="bg-gray-800 rounded-lg overflow-hidden glow" data-aos="fade-up" data-aos-delay="200">
+    <div class="p-6">
+        <h3 class="text-2xl font-semibold mb-4 text-primary-400">
+            Sindhi OCR
+        </h3>
+        <p class="text-gray-300 mb-4">
+            Using Tesseract 5 with LSTM, this OCR system recognizes Sindhi script. Trained on 10,000 image-text pairs, it accurately transcribes Sindhi text.
+        </p>
+        <div class="flex space-x-2 mb-4">
+            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Tesseract 5</span>
+            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">OCR</span>
+            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">LSTM</span>
+        </div>
+        <a href="https://github.com/Sarfrazali-123/Sindhi-OCR" class="text-primary-400 hover:underline" onclick="openModal('menu-chatbot')">
+            View Project Details
+        </a>
+    </div>
+</div>
+
+
+                <!-- Custom Perfume Maker -->
+                <div class="bg-gray-800 rounded-lg overflow-hidden glow" data-aos="fade-up" data-aos-delay="300">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-4 text-primary-400">
+                            Sindhi Speech To Text Model 
+                        </h3>
+                        <p class="text-gray-300 mb-4">
+                             Fine-tuned automatic speech recognition (ASR) model for Sindhi, based on openai/whisper-tiny. Trained on a small corpus of paired audio-transcription examples to convert Sindhi speech to text.
+                        </p>
+                        <div class="flex space-x-2 mb-4">
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">LSTM</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Tesseract5</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Whisper-tiny</span>
+                        </div>
+                        <a href="https://github.com/Sarfrazali-123/Speech-To-Text-Sindhi" class="text-primary-400 hover:underline" onclick="openModal('custom-perfume-maker')">
+                            View Project Details
+                        </a>
+                    </div>
+                </div>
+
+                
+
+                <!-- E-commerce Chatbot
+                <div class="bg-gray-800 rounded-lg overflow-hidden glow" data-aos="fade-up" data-aos-delay="400">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-4 text-primary-400">
+                            Automated Blog Generation System
+                        </h3>
+                        <p class="text-gray-300 mb-4">
+                            NLP-driven customer support chatbot enhancing user experience
+                        </p>
+                        <div class="flex space-x-2 mb-4">
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">NLP</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Chatbot</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Customer Support</span>
+                        </div>
+                        <a href="https://github.com/Abrazaque/E-commerce-Chatbot" class="text-primary-400 hover:underline" onclick="openModal('ecommerce-chatbot')">
+                            View Project Details
+                        </a>
+                    </div>
+                </div> -->
+
+                <!-- Automated Blog Generation System -->
+<div class="bg-gray-800 rounded-lg overflow-hidden glow" data-aos="fade-up" data-aos-delay="400">
+    <div class="p-6">
+        <h3 class="text-2xl font-semibold mb-4 text-primary-400">
+            Automated Blog Generation System
+        </h3>
+        <p class="text-gray-300 mb-4">
+            An automated system designed to generate high-quality blog posts using LangGraph. The system generates a structured outline first, followed by transforming it into a full-length blog post.
+        </p>
+        <div class="flex space-x-2 mb-4">
+            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">LangGraph</span>
+            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Content Generation</span>
+            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Automation</span>
+        </div>
+        <a href="https://github.com/Sarfrazali-123/Automated-Blog-Generation" class="text-primary-400 hover:underline" onclick="openModal('ecommerce-chatbot')">
+            View Project Details
+        </a>
+    </div>
+</div>
+
+
+                <!-- Health Data Interpreter -->
+                <div class="bg-gray-800 rounded-lg overflow-hidden glow" data-aos="fade-up" data-aos-delay="500">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-semibold mb-4 text-primary-400">
+                            UPSC Essay Evalution System
+                        </h3>
+                        <p class="text-gray-300 mb-4">
+                            The parallelized workflow for UPSC essay evaluation uses LangGraph to assess clarity, depth, and language. Each aspect is evaluated independently, providing detailed feedback. A comprehensive report is generated to help candidates improve their writing.
+
+                        </p>
+                        <div class="flex space-x-2 mb-4">
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Essay Eval</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">LangGraph</span>
+                            <span class="bg-primary-900 text-primary-300 px-2 py-1 rounded text-sm">Parallel</span>
+                        </div>
+                        <a href="https://github.com/Sarfrazali-123/UPSC-Essay-Evaluation-System" class="text-primary-400 hover:underline" onclick="openModal('health-data-interpreter')">
+                            View Project Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Modals -->
+    <!-- AI Content Generator Modal -->
+    <div id="ai-content-generator" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('ai-content-generator')">&times;</span>
+            <h2 class="text-3xl font-bold mb-4 text-primary-400">Sindhi Chatbot</h2>
+            <p class="text-gray-300 mb-4">
+                This project introduces a chatbot designed to provide insightful answers about Shah Abdul Latif Bhittai, a legendary Sufi poet from Sindh, Pakistan. The system utilizes Retrieval-Augmented Generation (RAG), an advanced NLP method, to generate accurate, context-aware responses based on an extensive knowledge base about his life, poetry, and philosophy.
+            </p>
+            <p class="text-gray-300 mb-4">
+                Features include:
+            </p>
+            <ul class="list-disc list-inside text-gray-300 mb-4">
+    <li>RAG-based content generation</li>
+    <li>Detailed knowledge base on Shah Abdul Latif Bhittai</li>
+    <li>Interactive Q&A in Sindhi language</li>
+    <li>Contextual, relevant responses</li>
+</ul>
+
+            <a href="#" class="text-primary-400 hover:underline">Live Demo</a> |
+            <a href="https://github.com/Sarfrazali-123/Bhittai-Chatbot" class="text-primary-400 hover:underline">GitHub Repository</a>
+        </div>
+    </div>
+
+    <!-- Brain Tumor MRI Detection Modal -->
+    <div id="brain-tumor-mri" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('brain-tumor-mri')">&times;</span>
+            <h2 class="text-3xl font-bold mb-4 text-primary-400">Multi-Tool AI Agent Chatbot</h2>
+            <p class="text-gray-300 mb-4">
+                This project creates an intelligent chatbot using an LLM for answering queries. If a question is outside its scope, it integrates with tools like DuckDuckGo and stock price APIs. Built with Streamlit, LangGraph, and SQLite, the system offers real-time calculations, web search, and live stock tracking.
+            </p>
+            <p class="text-gray-300 mb-4">
+                Features include:
+            </p>
+            <ul class="list-disc list-inside text-gray-300 mb-4">
+    <ul class="list-disc list-inside text-gray-300 mb-4">
+    <li>LLM-based chatbot for accurate query responses</li>
+    <li>Integrates with tools like DuckDuckGo and stock APIs for extended functionality</li>
+    <li>Real-time calculations and live stock price tracking</li>
+    <li>Built with Streamlit, LangGraph, and SQLite for seamless user experience</li>
+</ul>
+
+
+            <a href="#" class="text-primary-400 hover:underline">Live Demo</a> |
+            <a href="#" class="text-primary-400 hover:underline">GitHub Repository</a>
+        </div>
+    </div>
+
+    <!-- Menu Chatbot Modal -->
+    <div id="menu-chatbot" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('menu-chatbot')">&times;</span>
+            <h2 class="text-3xl font-bold mb-4 text-primary-400">Sindhi OCR</h2>
+            <p class="text-gray-300 mb-4">
+                This project uses Tesseract 5 and LSTM for accurate Sindhi script recognition. Trained on 10,000 image-text pairs, it enhances text transcription with high precision.
+            </p>
+            <p class="text-gray-300 mb-4">
+                Features include:
+            </p>
+            <ul class="list-disc list-inside text-gray-300 mb-4">
+    <li>Sindhi script recognition</li>
+    <li>Accurate text transcription</li>
+    <li>Sequence-based text recognition with LSTM</li>
+    <li>Trained on 10,000 image-text pairs</li>
+</ul>
+
+            <a href="#" class="text-primary-400 hover:underline">Live Demo</a> |
+            <a href="#" class="text-primary-400 hover:underline">GitHub Repository</a>
+        </div>
+    </div>
+
+    <!-- Custom Perfume Maker Modal -->
+    <div id="custom-perfume-maker" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('custom-perfume-maker')">&times;</span>
+            <h2 class="text-3xl font-bold mb-4 text-primary-400">Sindhi Speech To Text Model</h2>
+            <p class="text-gray-300 mb-4">
+
+The Sindhi ASR model fine-tunes openai/whisper-tiny for converting Sindhi speech to text. Trained on a small dataset, it aims to provide accurate transcriptions, with potential improvements through dataset expansion and advanced techniques.
+            </p>
+            <p class="text-gray-300 mb-4">
+                Features include:
+            </p>
+            <ul class="list-disc list-inside text-gray-300 mb-4">
+    <li>Fine-tuned for Sindhi speech recognition</li>
+    <li>Trained on small dataset of audio-transcription pairs</li>
+    <li>Potential for improvement through dataset expansion</li>
+    <li>Supports real-time transcription output</li>
+</ul>
+
+            <a href="#" class="text-primary-400 hover:underline">Live Demo</a> |
+            <a href="#" class="text-primary-400 hover:underline">GitHub Repository</a>
+        </div>
+    </div>
+
+    <!-- Health Data Interpreter Modal -->
+<!-- <div id="health-data-interpreter" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('health-data-interpreter')">&times;</span>
+        <h2 class="text-3xl font-bold mb-4 text-primary-400">Automated Blog Generation</h2>
+        <p class="text-gray-300 mb-4">
+            An automated system designed to generate high-quality blog posts from a user-provided topic. The system uses LangGraph to ensure smooth content creation in a two-step process: generating an outline and transforming it into a full-length blog post.
+        </p>
+        <p class="text-gray-300 mb-4">
+            Features include:
+        </p>
+        <ul class="list-disc list-inside text-gray-300 mb-4">
+            <li>Efficient workflow from outline creation to content generation</li>
+            <li>Node-based system design for easy-to-follow processes</li>
+            <li>Real-time streaming of blog content</li>
+            <li>Integration with LangGraph for orchestration of workflows</li>
+        </ul>
+        <a href="https://github.com/Sarfrazali-123/Automated-Blog-Generation" class="text-primary-400 hover:underline">Live Demo</a> |
+        <a href="#" class="text-primary-400 hover:underline">GitHub Repository</a>
+    </div>
+</div> -->
+
+
+    <!-- <!-- E-commerce Chatbot Modal -->
+    <div id="ecommerce-chatbot" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('ecommerce-chatbot')">&times;</span>
+            <h2 class="text-3xl font-bold mb-4 text-primary-400">Automated Blog Generation</h2>
+            <p class="text-gray-300 mb-4">
+                 An automated system designed to generate high-quality blog posts from a user-provided topic. The system uses LangGraph to ensure smooth content creation in a two-step process: generating an outline and transforming it into a full-length blog post.
+            <p class="text-gray-300 mb-4">
+                Features include:
+            </p>
+            <ul class="list-disc list-inside text-gray-300 mb-4">
+                
+            <ul class="list-disc list-inside text-gray-300 mb-4">
+            <li>Efficient workflow from outline creation to content generation</li>
+            <li>Node-based system design for easy-to-follow processes</li>
+            <li>Real-time streaming of blog content</li>
+            <li>Integration with LangGraph for orchestration of workflows</li>
+        </ul>
+            <a href="#" class="text-primary-400 hover:underline">Live Demo</a> |
+            <a href="#" class="text-primary-400 hover:underline">GitHub Repository</a>
+        </div>
+    </div> 
+
+    <!-- Health Data Interpreter Modal
+    <div id="health-data-interpreter" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('health-data-interpreter')">&times;</span>
+            <h2 class="text-3xl font-bold mb-4 text-primary-400">Automated Blog Generation</h2>
+            <p class="text-gray-300 mb-4">
+                A comprehensive machine learning solution designed for enhanced health data analysis. The Health Data Interpreter utilizes advanced algorithms to extract meaningful insights from complex datasets, aiding healthcare professionals in decision-making and patient care.
+            </p>
+            <p class="text-gray-300 mb-4">
+                Features include:
+            </p>
+            <ul class="list-disc list-inside text-gray-300 mb-4">
+                <li>Automated data preprocessing</li>
+                <li>Predictive analytics</li>
+                <li>Interactive data visualization</li>
+                <li>Integration with healthcare databases</li>
+            </ul>
+            <a href="https://github.com/Sarfrazali-123/Automated-Blog-Generation" class="text-primary-400 hover:underline">Live Demo</a> |
+            <a href="#" class="text-primary-400 hover:underline">GitHub Repository</a>
+        </div>
+    </div> -->
+
+     
+<div id="health-data-interpreter" class="modal"> 
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('health-data-interpreter')">&times;</span>
+        <h2 class="text-3xl font-bold mb-4 text-primary-400">UPSC Essay Evaluation System</h2>
+        <p class="text-gray-300 mb-4">
+            A parallelized workflow designed to evaluate UPSC essays across multiple key aspects. The system leverages LangGraph to independently evaluate clarity, depth, and language, ultimately providing a comprehensive feedback report.
+        </p>
+        <p class="text-gray-300 mb-4">
+            Features include:
+        </p>
+        <ul class="list-disc list-inside text-gray-300 mb-4">
+            <li>Parallel evaluation of three critical aspects of the essay: COT, DOA, and Language</li>
+            <li>Comprehensive final evaluation based on the average score of all aspects</li>
+            <li>Automatic generation of a detailed feedback report for candidates</li>
+            <li>Seamless integration with LangGraph for smooth orchestration of processess</li>
+        </ul>
+        <a href="#" class="text-primary-400 hover:underline">Live Demo</a> | |
+        <a href="#" class="text-primary-400 hover:underline">GitHub Repository</a>
+    </div>
+</div>  
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-800 z-10">
+        <div class="max-w-xl mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-12 text-primary-400">
+                Let's Connect
+            </h2>
+            <div class="bg-gray-900 p-8 rounded-lg shadow-lg flex flex-col items-center">
+                <div class="mb-6 text-center">
+                    <span class="block text-2xl font-semibold text-primary-300 mb-2">Sarfraz Ali</span>
+                    <span class="block text-lg text-gray-300 mb-2"><i class="fas fa-envelope text-primary-400 mr-2"></i> <a href="mailto:sarfrazdeveloper7@gmail.com" class="hover:underline text-primary-400">sarfrazdeveloper7@gmail.com</a></span>
+                    <span class="block text-lg text-gray-300"><i class="fas fa-phone text-primary-400 mr-2"></i> <a href="tel:03112817660" class="hover:underline text-primary-400">0311 2817660</a></span>
+                </div>
+                <div class="flex space-x-4 mt-4">
+                    <a href="mailto:sarfrazdeveloper7@gmail.com" class="bg-primary-500 text-white px-6 py-2 rounded-lg hover:bg-primary-600 transition flex items-center"><i class="fas fa-paper-plane mr-2"></i>Email Me</a>
+                    <a href="tel:03112817660" class="border border-primary-400 text-primary-300 px-6 py-2 rounded-lg hover:bg-primary-500 hover:text-white transition flex items-center"><i class="fas fa-phone-alt mr-2"></i>Call Me</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-6">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-gray-400 mb-4">&copy; 2025 Sarfraz Ali. All rights reserved.</p>
+            <div class="flex justify-center space-x-4">
+                <!-- <a href="#" class="text-gray-400 hover:text-primary-400 transition" aria-label="Twitter">
+                    <i class="fab fa-twitter fa-lg"></i>
+                </a> -->
+                <a href="https://www.linkedin.com/in/sarfraz-ali-aa8211224/" target="_blank" rel="noopener" class="text-gray-400 hover:text-primary-400 transition" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin fa-lg"></i>
+                </a>
+                <a href="https://github.com/Sarfrazali-123" target="_blank" rel="noopener" class="text-gray-400 hover:text-primary-400 transition" aria-label="GitHub">
+                    <i class="fab fa-github fa-lg"></i>
+                </a>
+                <a href="https://www.facebook.com/share/16GTYdN5CR/" target="_blank" rel="noopener" class="text-gray-400 hover:text-primary-400 transition" aria-label="Facebook">
+                    <i class="fab fa-facebook fa-lg"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'slide',
+            once: true
+        });
+
+        // Initialize Typed.js
+        var typed = new Typed('#typed-output', {
+            strings: ['AI Engineer', 'Data Scientist', 'Machine Learning Enthusiast', 'Generative AI Specialist'],
+            typeSpeed: 50,
+            backSpeed: 25,
+            backDelay: 2000,
+            loop: true
+        });
+
+        // Initialize Three.js Background Scene (Optional)
+        // You can add your Three.js code here to create an interactive background
+
+        // Dark Mode Toggle (Optional)
+        // If you want to add a dark mode toggle button, you can implement it here
+
+        // Modal Functionality
+        function openModal(id) {
+            document.getElementById(id).style.display = "block";
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = "none";
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modals = document.getElementsByClassName('modal');
+            for (let modal of modals) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
